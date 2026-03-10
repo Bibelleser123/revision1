@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktive Englischübung: Mixed Bag (Lückentext)</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .instruction {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .text-content {
+            margin-bottom: 20px;
+        }
+        .gap {
+            display: inline-block;
+            border-bottom: 1px dashed #ccc;
+            min-width: 100px;
+            padding: 2px;
+            margin: 0 3px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        .word {
+            background-color: #e9ecef;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: grab;
+            user-select: none;
+        }
+        .word:hover {
+            background-color: #dee2e6;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Mixed Bag: Doesn't he notice me getting desperate?</h1>
+
+        <div class="instruction">
+            <p><strong>Anleitung:</strong> Ziehe die passenden Wörter aus dem Wortfeld in die nummerierten Lücken im Text. Klicke auf "Überprüfen", um deine Antworten zu kontrollieren.</p>
+        </div>
+
+        <div class="text-content">
+            <p>
+                As I was standing outside the gym door, I <span class="gap" data-number="1" id="gap1"></span> our coach shout at the team. Again. Now I knew that this was the day, and I felt my decision <span class="gap" data-number="2" id="gap2"></span> even firmer<sup>1</sup>. It was the right thing <span class="gap" data-number="3" id="gap3"></span>. I was so tired. Tired of <span class="gap" data-number="4" id="gap4"></span> him offend us and scream at us so <span class="gap" data-number="5" id="gap5"></span> times. If he just cared a little about how other people <span class="gap" data-number="6" id="gap6"></span>, he <span class="gap" data-number="7" id="gap7"></span> me getting more and more desperate at every practice. However, now I knew where my priorities <span class="gap" data-number="8" id="gap8"></span>: A person <span class="gap" data-number="9" id="gap9"></span> others like stupid idiots wasn't the kind of coach I wanted <span class="gap" data-number="10" id="gap10"></span> for. I'd leave the team <span class="gap" data-number="11" id="gap11"></span> I had good chances <span class="gap" data-number="12" id="gap12"></span> a career out of basketball. When I <span class="gap" data-number="13" id="gap13"></span> the door, the coach turned to me, looking <span class="gap" data-number="14" id="gap14"></span> at me and starting to shout. This wasn't going to make our conversation any <span class="gap" data-number="15" id="gap15"></span>.
+            </p>
+        </div>
+
+        <h3>Wortfeld:</h3>
+        <div class="word-bank" id="wordBank">
+            <!-- Gemischte und falsche Wörter -->
+            <div class="word" draggable="true" data-word="heard">heard</div>
+            <div class="word" draggable="true" data-word="get">get</div>
+            <div class="word" draggable="true" data-word="to make">to make</div>
+            <div class="word" draggable="true" data-word="become">become</div>
+            <div class="word" draggable="true" data-word="few">few</div>
+            <div class="word" draggable="true" data-word="to do">to do</div>
+            <div class="word" draggable="true" data-word="seeing">seeing</div>
+            <div class="word" draggable="true" data-word="hearing">hearing</div>
+            <div class="word" draggable="true" data-word="thought">thought</div>
+            <div class="word" draggable="true" data-word="many">many</div>
+            <div class="word" draggable="true" data-word="wouldn't have seen">wouldn't have seen</div>
+            <div class="word" draggable="true" data-word="felt">felt</div>
+            <div class="word" draggable="true" data-word="lie">lie</div>
+            <div class="word" draggable="true" data-word="who talks">who talks</div>
+            <div class="word" draggable="true" data-word="wouldn't have noticed">wouldn't have noticed</div>
+            <div class="word" draggable="true" data-word="to work">to work</div>
+            <div class="word" draggable="true" data-word="lay">lay</div>
+            <div class="word" draggable="true" data-word="after">after</div>
+            <div class="word" draggable="true" data-word="who treats">who treats</div>
+            <div class="word" draggable="true" data-word="of making">of making</div>
+            <div class="word" draggable="true" data-word="to play">to play</div>
+            <div class="word" draggable="true" data-word="closed">closed</div>
+            <div class="word" draggable="true" data-word="before">before</div>
+            <div class="word" draggable="true" data-word="of having">of having</div>
+            <div class="word" draggable="true" data-word="happily">happily</div>
+            <div class="word" draggable="true" data-word="opened">opened</div>
+            <div class="word" draggable="true" data-word="saw">saw</div>
+            <div class="word" draggable="true" data-word="harder">harder</div>
+            <div class="word" draggable="true" data-word="angrily">angrily</div>
+            <div class="word" draggable="true" data-word="easier">easier</div>
+        </div>
+
+        <button onclick="checkAnswers()">Überprüfen</button>
+
+        <div id="results" class="result"></div>
+    </div>
+
+    <script>
+        const correctAnswers = [
+            "heard", "become", "to do", "hearing", "many", "felt", "wouldn't have noticed", "lay",
+            "who treats", "to play", "before", "of having", "opened", "angrily", "easier"
+        ];
+
+        let draggedWord = null;
+
+        document.querySelectorAll('.word').forEach(word => {
+            word.addEventListener('dragstart', (e) => {
+                draggedWord = e.target;
+                e.dataTransfer.setData('text/plain', e.target.dataset.word);
+            });
+        });
+
+        document.querySelectorAll('.gap').forEach(gap => {
+            gap.addEventListener('dragover', (e) => {
+                e.preventDefault();
+            });
+
+            gap.addEventListener('drop', (e) => {
+                e.preventDefault();
+                if (draggedWord) {
+                    gap.textContent = draggedWord.dataset.word;
+                    gap.dataset.filled = 'true';
+                }
+            });
+        });
+
+        function checkAnswers() {
+            const resultsDiv = document.getElementById("results");
+            resultsDiv.innerHTML = "";
+            let allCorrect = true;
+
+            for (let i = 1; i <= 15; i++) {
+                const gap = document.getElementById(`gap${i}`);
+                const userAnswer = gap.textContent.trim().toLowerCase();
+                const correctAnswer = correctAnswers[i-1];
+
+                if (userAnswer === correctAnswer) {
+                    resultsDiv.innerHTML += `<p>Lücke ${i}: <span style="color: green;">Richtig!</span></p>`;
+                } else {
+                    resultsDiv.innerHTML += `<p>Lücke ${i}: <span style="color: red;">Falsch!</span> Richtige Antwort: <strong>${correctAnswer}</strong></p>`;
+                    allCorrect = false;
+                }
+            }
+
+            resultsDiv.className = allCorrect ? "result correct" : "result incorrect";
+            resultsDiv.style.display = "block";
+        }
+    </script>
+
+    
+    <div class="container">
+        <h1>Textbook Page 71, Number 5: Living in an Earthquake Region</h1>
+
+        <div class="instruction">
+            <p><strong>Anleitung:</strong> Ergänze den Text über Erdbeben. Verwende die Infinitivformen der Verben (mit oder ohne 'to'), Gerundien oder Partizipien. Trage deine Antworten in die nummerierten Lücken ein und klicke auf "Überprüfen", um deine Antworten zu kontrollieren.</p>
+        </div>
+
+        <div class="image-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Earthquake_damage_in_Haiti_%2847765430792%29.jpg/1200px-Earthquake_damage_in_Haiti_%2847765430792%29.jpg" alt="Earthquake damage">
+            <p><small>Bild: Zerstörung durch ein Erdbeben</small></p>
+        </div>
+
+        <div class="text-content">
+            <p>
+                Anybody who wants <input type="text" class="gap-input" id="answer1"> (avoid) earthquakes should
+                <input type="text" class="gap-input" id="answer2"> (think) about <input type="text" class="gap-input" id="answer3"> (move away) from California.
+                On average, there are around ten earthquakes every day. Most of them are very light, but it's not unusual
+                <input type="text" class="gap-input" id="answer4"> (feel) a slight movement and <input type="text" class="gap-input" id="answer5"> (see) small cracks in the walls of buildings.
+                California's biggest earthquake in recorded history hit San Francisco in 1906. Apart from
+                <input type="text" class="gap-input" id="answer6"> (destroy) much of the city, it killed more than 3,000 people.
+                A lot of eyewitnesses reported that they would never forget <input type="text" class="gap-input" id="answer7"> (see) their houses
+                <input type="text" class="gap-input" id="answer8"> (collapse) or <input type="text" class="gap-input" id="answer9"> (feel) the heat of the fires caused by the quake.
+                However, the disaster helped people <input type="text" class="gap-input" id="answer10"> (study) the causes of earthquakes and about how
+                <input type="text" class="gap-input" id="answer11"> (build) safer houses. Today architects in California are expected
+                <input type="text" class="gap-input" id="answer12"> (design) buildings so that they remain <input type="text" class="gap-input" id="answer13"> (stand) in all except the worst earthquakes.
+                So what are you supposed <input type="text" class="gap-input" id="answer14"> (do) if there's an earthquake?
+                <input type="text" class="gap-input" id="answer15"> (be) indoors, the best thing <input type="text" class="gap-input" id="answer16"> (do) is to stay there.
+                Keep away from the walls and try <input type="text" class="gap-input" id="answer17"> (get) under a desk or table. If you're outdoors, stay away from buildings and trees.
+                Don't forget <input type="text" class="gap-input" id="answer18"> (remain) careful for some time after the quake because there may be aftershocks – small earthquakes
+                <input type="text" class="gap-input" id="answer19"> (follow) the main one.
+            </p>
+        </div>
+
+        <button onclick="checkAnswers()">Überprüfen</button>
+
+        <div id="results" class="result"></div>
+    </div>
+
+    <script>
+        const correctAnswers = [
+            "to avoid", "to think", "moving away", "to feel", "to see", "destroying", "seeing", "collapse",
+            "feeling", "to study", "to build", "to design", "standing", "to do", "If you are", "to do",
+            "to get", "to remain", "following"
+        ];
+
+        function checkAnswers() {
+            const resultsDiv = document.getElementById("results");
+            resultsDiv.innerHTML = "";
+            let allCorrect = true;
+
+            for (let i = 1; i <= 19; i++) {
+                const userAnswer = document.getElementById(`answer${i}`).value.trim().toLowerCase();
+                const correctAnswer = correctAnswers[i-1].toLowerCase();
+
+                if (userAnswer === correctAnswer) {
+                    resultsDiv.innerHTML += `<p>Lücke ${i}: <span style="color: green;">Richtig!</span></p>`;
+                } else {
+                    resultsDiv.innerHTML += `<p>Lücke ${i}: <span style="color: red;">Falsch!</span> Richtige Antwort: <strong>${correctAnswers[i-1]}</strong></p>`;
+                    allCorrect = false;
+                }
+            }
+
+            resultsDiv.className = allCorrect ? "result correct" : "result incorrect";
+            resultsDiv.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
